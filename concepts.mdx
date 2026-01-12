@@ -1,0 +1,122 @@
+---
+title: Key Concepts in Teck
+description: Understand the foundational elements of Teck's documentation management system to build effective workflows.
+---
+
+## Overview
+
+Teck organizes your project documentation into structured spaces. You create spaces to group related docs, add pages with rich content, manage permissions, and follow workflows for updates. Master these concepts to streamline your documentation process.
+
+<Columns cols={2}>
+  <Card title="Spaces" icon="database" href="#documentation-spaces">
+    Hierarchical containers for your docs.
+  </Card>
+  <Card title="Pages" icon="file-text" href="#pages-and-content-types">
+    Flexible units with multiple content types.
+  </Card>
+  <Card title="Permissions" icon="shield" href="#permissions-and-access-controls">
+    Granular controls for teams.
+  </Card>
+  <Card title="Workflows" icon="git-branch" href="#workflows">
+    Publish changes efficiently.
+  </Card>
+</Columns>
+
+## Documentation Spaces
+
+Spaces serve as top-level containers in Teck. You organize multiple projects or topics into separate spaces, each with its own structure. Nested spaces allow hierarchies like `Company > Product > API Docs`.
+
+Each space includes metadata such as name, description, and visibility settings. Use spaces to isolate documentation for different audiences, like internal vs. public docs.
+
+```javascript
+// Example: Fetch spaces via API
+const response = await fetch('https://api.example.com/v1/spaces', {
+  headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+});
+const spaces = await response.json();
+```
+
+## Pages, Sections, and Content Types
+
+Pages form the building blocks within spaces. Divide pages into sections using headings. Teck supports diverse content types for rich documentation.
+
+<Tabs>
+  <Tab title="Markdown" icon="file">
+    Standard text, lists, tables, and code blocks.
+  </Tab>
+  <Tab title="Components" icon="puzzle">
+    Interactive elements like `<Callout>` and `<Steps>`.
+  </Tab>
+  <Tab title="Embeds" icon="video">
+    Images, videos, and iframes for multimedia.
+  </Tab>
+</Tabs>
+
+<Callout kind="tip">
+  Start with Markdown for simple pages, then add components for interactivity.
+</Callout>
+
+## Permissions and Access Controls
+
+Control who views, edits, or publishes docs with role-based permissions. Assign roles at space or page level.
+
+| Role       | View | Edit | Publish | Admin |
+|------------|------|------|---------|-------|
+| Viewer     | ✅   | ❌   | ❌      | ❌    |
+| Editor     | ✅   | ✅   | ❌      | ❌    |
+| Publisher  | ✅   | ✅   | ✅      | ❌    |
+| Owner      | ✅   | ✅   | ✅      | ✅    |
+
+<ParamField path="spaceId" param-type="string" required="true">
+  ID of the space for permission checks.
+</ParamField>
+
+<ParamField header="Authorization" param-type="string" required="true">
+  Bearer token with appropriate scopes.
+</ParamField>
+
+## Workflows for Updating and Publishing Docs
+
+Follow these steps to update and publish documentation efficiently.
+
+<Steps>
+  <Step title="Draft Changes" icon="edit-3">
+    Edit pages in draft mode to avoid breaking live docs.
+  </Step>
+  <Step title="Review" icon="eye">
+    Share drafts with team for feedback.
+  </Step>
+  <Step title="Publish" icon="upload">
+    Merge and publish to make changes live.
+  </Step>
+</Steps>
+
+```mermaid
+graph TD
+    A[Draft] --> B[Review]
+    B --> C[Approve]
+    C --> D[Publish]
+    B -->|Reject| A
+```
+
+<CodeGroup tabs="JavaScript,cURL">
+  ```javascript
+  // Publish a page
+  await fetch('https://api.example.com/v1/pages/{pageId}/publish', {
+    method: 'POST',
+    headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+  });
+  ```
+  ```bash
+  curl -X POST https://api.example.com/v1/pages/{pageId}/publish \
+    -H "Authorization: Bearer YOUR_API_KEY"
+  ```
+</CodeGroup>
+
+<Expandable title="Advanced Workflow Tips" default-open="false">
+  Integrate with CI/CD pipelines for automated publishing. Use webhooks to notify teams on updates.
+</Expandable>
+
+<Callout kind="success">
+  Consistent workflows ensure your docs stay accurate and accessible.
+</Callout>

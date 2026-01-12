@@ -1,0 +1,127 @@
+---
+title: Welcome to Teck
+description: Discover Teck, your comprehensive platform for organizing and managing project documentation with ease and efficiency.
+---
+
+## Overview
+
+Teck streamlines your project documentation workflow. You create, organize, and collaborate on docs without the hassle of scattered files or complex tools. Benefit from intuitive organization, version history, and seamless sharing to keep your team aligned.
+
+With Teck, you centralize all project knowledge in one space. Access everything from API references to user guides effortlessly. Start building your documentation hub today.
+
+## Key Features
+
+Teck offers powerful tools tailored for documentation management.
+
+<Columns cols={3}>
+  <Card title="Intuitive Organization" icon="folder" href="#organization">
+    Structure your docs with nested folders, tags, and search. Find any document in seconds.
+  </Card>
+  <Card title="Version Control" icon="git-branch" href="#version-control">
+    Track changes, revert updates, and maintain history. Collaborate without conflicts.
+  </Card>
+  <Card title="Real-time Collaboration" icon="users" href="#collaboration">
+    Edit docs together with live previews and comments. Perfect for remote teams.
+  </Card>
+</Columns>
+
+<Columns cols={2}>
+  <Card title="Custom Branding" icon="palette" href="#branding">
+    Apply your brand colors like `#3B82F6` and logos across all docs.
+  </Card>
+  <Card title="Embed Anywhere" icon="code" href="#embedding">
+    Generate embed codes for your docs in websites or apps.
+  </Card>
+</Columns>
+
+## Quick Start
+
+Get up and running with Teck in minutes.
+
+<Steps>
+  <Step title="Sign Up" icon="user-plus">
+    Visit [https://app.teck.com](https://app.teck.com) and create your free account. Verify your email to unlock full features.
+  </Step>
+  <Step title="Create a Project" icon="plus">
+    Click "New Project" and name it, like "My API Docs". Add a description for your team.
+  </Step>
+  <Step title="Add Your First Doc" icon="file-text">
+    Upload Markdown files or use the editor. Organize into folders right away.
+  </Step>
+  <Step title="Share and Collaborate" icon="share-2">
+    Invite team members and generate public links. Set permissions as needed.
+  </Step>
+</Steps>
+
+## Brand Guidelines
+
+Follow Teck's branding for consistency.
+
+<Callout kind="info">
+
+Use the primary brand color `#3B82F6` for headers, buttons, and accents. Pair it with neutral grays for body text.
+
+```css
+:root {
+  --brand-primary: #3B82F6;
+  --brand-text: #1F2937;
+}
+.button {
+  background-color: var(--brand-primary);
+  color: white;
+}
+```
+
+Avoid using the color for backgrounds to maintain readability.
+
+</Callout>
+
+## Quick Navigation
+
+Jump to essential sections:
+
+<Columns cols={3}>
+  <Card title="Quickstart Guide" icon="zap" href="/quickstart">
+    Detailed setup instructions.
+  </Card>
+  <Card title="Authentication" icon="lock" href="/authentication">
+    Secure your docs.
+  </Card>
+  <Card title="Changelog" icon="git-commit" href="/changelog">
+    Stay updated.
+  </Card>
+</Columns>
+
+## Embed Teck Docs
+
+Integrate your Teck documentation anywhere using simple embed code.
+
+<CodeGroup tabs="JavaScript,HTML">
+  ```javascript
+  // Load Teck embed script
+  const script = document.createElement('script');
+  script.src = 'https://cdn.teck.com/embed.js';
+  script.async = true;
+  document.head.appendChild(script);
+
+  // Initialize embed
+  window.teckEmbed('your-doc-id', {
+    theme: 'light',
+    height: '600px'
+  });
+  ```
+  ```html
+  <div id="teck-docs"></div>
+  <script src="https://cdn.teck.com/embed.js" async></script>
+  <script>
+    teckEmbed('your-doc-id', {
+      theme: 'light',
+      height: '600px'
+    });
+  </script>
+  ```
+</CodeGroup>
+
+<Callout kind="tip">
+Ready to dive deeper? Check the [Quickstart](/quickstart) for advanced configuration or explore [Authentication](/authentication) for team access.
+</Callout>

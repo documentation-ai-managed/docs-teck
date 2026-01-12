@@ -1,0 +1,144 @@
+---
+title: Changelog
+description: Track the latest updates and improvements to Teck, ensuring you stay informed about new features and fixes.
+---
+
+## Recent Updates
+
+Stay current with Teck's evolution. Review the latest releases below to discover new capabilities that enhance your documentation workflows.
+
+<Callout kind="info">
+Subscribe to our RSS feed or join the Teck Discord for instant notifications on new versions.
+</Callout>
+
+<Update label="2024-10-15" description="v1.2.0" tags={["feature", "improvement"]}>
+## New Features
+
+- Added real-time collaboration, allowing multiple users to edit docs simultaneously
+- Introduced AI-powered content suggestions for faster documentation creation
+
+## Improvements
+
+- Enhanced search performance by `>40%` with indexed full-text querying
+- Upgraded editor with syntax highlighting for `50+` languages
+
+## Bug Fixes
+
+- Fixed markdown rendering issues with nested lists
+- Resolved export failures for large documents (`>100MB`)
+</Update>
+
+<Update label="2024-09-20" description="v1.1.0" tags={["feature", "bugfix"]}>
+## New Features
+
+- Integrated version history with diff viewer for tracking changes
+- Added custom themes and brand color support (e.g., `#3B82F6`)
+
+## Bug Fixes
+
+- Patched authentication token refresh loops in SDK
+- Corrected image upload limits for free tier users
+
+## Performance
+
+- Optimized dashboard load times to `<2s` under high load
+</Update>
+
+<Update label="2024-08-10" description="v1.0.0" tags={["breaking", "feature"]}>
+## New Features
+
+- Launched core documentation workspace with page organization and search
+- Implemented user authentication via OAuth and API keys
+
+## Breaking Changes
+
+- Removed legacy v0.x import endpoints; migrate using the new `/v1/import` path
+
+## Migration Notes
+
+Update your integrations to use the stable v1 API at `https://api.example.com/v1`.
+</Update>
+
+## Upgrade Instructions
+
+Follow these steps to upgrade Teck to the latest version seamlessly.
+
+<Steps>
+  <Step title="Check Current Version" icon="check">
+    Run the version check command in your CLI.
+
+````bash
+teck version
+````
+
+    Expect output like `v1.1.0`. If outdated, proceed.
+  </Step>
+  <Step title="Backup Data" icon="database">
+    Export your workspace:
+
+    <CodeGroup tabs="CLI,Dashboard">
+````bash
+teck export --workspace my-docs --format json
+````
+```javascript
+// Dashboard: Settings > Export > JSON
+```
+    </CodeGroup>
+  </Step>
+  <Step title="Install Latest" icon="download">
+    Update via package manager:
+
+    <Tabs>
+      <Tab title="npm" icon="package">
+````bash
+npm install teck@latest
+````
+      </Tab>
+      <Tab title="Docker" icon="docker">
+````bash
+docker pull teckdocs/teck:latest
+docker run -p 3000:3000 teckdocs/teck:latest
+````
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Verify Upgrade" icon="zap">
+    Restart and test a sample doc creation. Monitor logs for issues.
+  </Step>
+</Steps>
+
+## Full Version History
+
+| Version | Date       | Key Changes                  |
+|---------|------------|------------------------------|
+| v1.2.0  | 2024-10-15 | Real-time collab, AI assist |
+| v1.1.0  | 2024-09-20 | Version history, themes     |
+| v1.0.0  | 2024-08-10 | Initial release, auth       |
+
+<Expandable title="Detailed Migration for Breaking Changes" default-open="false">
+For v1.0.0 upgrades, update API calls:
+
+<CodeGroup tabs="Before,After">
+````javascript
+// Deprecated v0 endpoint
+fetch('https://api.example.com/v0/docs');
+````
+````javascript
+// New v1 endpoint
+fetch('https://api.example.com/v1/docs', {
+  headers: { Authorization: `Bearer ${YOUR_API_KEY}` }
+});
+````
+</CodeGroup>
+
+Test thoroughly before production deployment.
+</Expandable>
+
+<Columns cols={2}>
+  <Card title="Report Issues" icon="bug" href="https://github.com/teckdocs/teck/issues" target="_blank">
+    Found a bug? Open an issue with reproduction steps.
+  </Card>
+  <Card title="Request Features" icon="sparkles" href="https://feedback.teckdocs.com" target="_blank">
+    Suggest improvements for future releases.
+  </Card>
+</Columns>

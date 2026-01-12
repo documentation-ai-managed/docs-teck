@@ -1,0 +1,140 @@
+---
+title: Core Features of Teck
+description: Explore the main capabilities of Teck that help you organize, collaborate on, and maintain your project documentation.
+---
+
+## Overview
+
+Teck provides powerful tools to streamline your documentation workflow. You organize content into intuitive hierarchies, collaborate seamlessly with your team, track changes with version history, and discover information quickly through advanced search. These features ensure your docs stay current and accessible.
+
+<Columns cols={3}>
+  <Card title="Organize" icon="folder" href="#document-organization">
+    Build nested folder structures for clear navigation.
+  </Card>
+  <Card title="Collaborate" icon="users" href="#collaboration-tools">
+    Edit and review docs in real time with your team.
+  </Card>
+  <Card title="Track Changes" icon="git-branch" href="#version-control">
+    Maintain full history and rollback as needed.
+  </Card>
+</Columns>
+
+## Document Organization and Hierarchy
+
+You structure your documentation using nested folders and pages, creating a logical hierarchy that mirrors your project's architecture. Teck supports unlimited nesting levels, custom sidebar menus, and frontmatter for metadata.
+
+This approach keeps large documentation sets manageable. For example, organize by product, version, and topic:
+
+```mermaid
+graph TD
+    A[Docs Root] --> B[API Reference]
+    A --> C[User Guides]
+    B --> D[v1.0]
+    B --> E[v2.0]
+    C --> F[Quickstart]
+    C --> G[Troubleshooting]
+```
+
+<Callout kind="tip">
+  Use frontmatter in your MDX files to set custom titles and descriptions:
+  
+  ```
+  ---
+  title: My Page
+  description: Overview here
+  ---
+  ```
+</Callout>
+
+## Collaboration Tools for Teams
+
+Teck enables real-time collaboration with features like live editing, inline comments, and role-based permissions. Assign reviewers, @mention teammates, and resolve feedback directly in the editor.
+
+<Tabs>
+  <Tab title="Live Editing" icon="edit-3">
+
+  Multiple users edit simultaneously. Changes appear instantly, with cursor indicators showing who is active where.
+
+  ```tsx
+  // Example: Collaborative MDX editing session
+  import { Editor } from '@teck/editor';
+
+  <Editor
+    docId="project-docs-intro"
+    collaborative={true}
+    users={['user1@team.com', 'user2@team.com']}
+  />
+  ```
+
+  </Tab>
+  <Tab title="Comments & Reviews" icon="message-circle">
+
+  Add threaded comments to any section. Use `@user` to notify teammates.
+
+  <Steps>
+    <Step title="Add Comment" icon="plus">
+      Highlight text and click the comment icon.
+    </Step>
+    <Step title="Resolve Feedback" icon="check">
+      Reply or edit, then mark as resolved.
+    </Step>
+    <Step title="Publish Changes" icon="upload">
+      Merge approved changes to the live version.
+    </Step>
+  </Steps>
+
+  </Tab>
+</Tabs>
+
+## Version Control and History Tracking
+
+Every change in Teck is versioned automatically. You view diffs, restore previous versions, and branch docs for experiments. This integrates with Git for advanced workflows.
+
+<Expandable title="Version Workflow" default-open="true">
+
+  Track changes like this:
+
+  ```bash
+  # Pull latest changes
+  teck pull docs/
+
+  # Create a branch for new feature docs
+  teck branch feature/new-api
+
+  # Push changes
+  teck push
+  ```
+
+</Expandable>
+
+## Search and Discovery Functionalities
+
+Teck's full-text search indexes all content, including code blocks and frontmatter. You search across projects with filters for tags, authors, and dates. Results highlight matches and suggest related pages.
+
+<CodeGroup tabs="JavaScript,Python">
+  ```javascript
+  // Client-side search example
+  const results = await teck.search({
+    query: 'authentication API',
+    filters: { project: 'my-app', type: 'guide' }
+  });
+  console.log(results); // Array of matching docs
+  ```
+  ```python
+  # Python SDK search
+  from teck import Client
+
+  client = Client(api_key="YOUR_API_KEY")
+  results = client.search(
+      query="authentication API",
+      filters={"project": "my-app", "type": "guide"}
+  )
+  print(results)
+  ```
+</CodeGroup>
+
+<Callout kind="info">
+  Enable advanced search in your dashboard at https://app.teck.com/settings/search to index custom fields.
+</Callout>
+
+These core features empower you to maintain high-quality, collaborative documentation effortlessly. Explore [Quickstart](/quickstart) to get started.
